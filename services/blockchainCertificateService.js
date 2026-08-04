@@ -1,6 +1,6 @@
 /**
  * blockchainCertificateService.js
- * 
+ *
  * Service responsible for Blockchain-based Credential and Certificate Verification.
  * Issues course completion certificates as verifiable credentials on a public blockchain
  * (e.g., Polygon or Ethereum), providing a unique, tamper-proof verification link.
@@ -8,8 +8,10 @@
 
 export class BlockchainCertificateService {
   constructor() {
-    this.network = process.env.BLOCKCHAIN_NETWORK || 'polygon-mumbai';
-    this.contractAddress = process.env.CERTIFICATE_CONTRACT_ADDRESS || '0x0000000000000000000000000000000000000000';
+    this.network = process.env.BLOCKCHAIN_NETWORK || "polygon-mumbai";
+    this.contractAddress =
+      process.env.CERTIFICATE_CONTRACT_ADDRESS ||
+      "0x0000000000000000000000000000000000000000";
   }
 
   /**
@@ -22,14 +24,16 @@ export class BlockchainCertificateService {
    */
   async issueCertificate(studentId, studentName, courseId, courseName) {
     try {
-      console.log(`Initiating blockchain transaction to issue certificate for ${studentName} (${courseName})`);
+      console.log(
+        `Initiating blockchain transaction to issue certificate for ${studentName} (${courseName})`
+      );
 
       // Stub: Simulate blockchain transaction delay
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
       // Generate a mock transaction hash
       const mockTxHash = `0x${Math.random().toString(16).substring(2, 10)}${Math.random().toString(16).substring(2, 10)}`;
-      
+
       const verificationUrl = `https://polygonscan.com/tx/${mockTxHash}`;
 
       const certificateData = {
@@ -41,15 +45,17 @@ export class BlockchainCertificateService {
         transactionHash: mockTxHash,
         verificationUrl,
         network: this.network,
-        status: 'minted'
+        status: "minted",
       };
 
-      console.log(`Successfully issued certificate. Verification URL: ${verificationUrl}`);
-      
+      console.log(
+        `Successfully issued certificate. Verification URL: ${verificationUrl}`
+      );
+
       return certificateData;
     } catch (error) {
-      console.error('Error issuing blockchain certificate:', error);
-      throw new Error('Failed to issue certificate on the blockchain.');
+      console.error("Error issuing blockchain certificate:", error);
+      throw new Error("Failed to issue certificate on the blockchain.");
     }
   }
 
@@ -61,9 +67,9 @@ export class BlockchainCertificateService {
   async verifyCertificate(transactionHash) {
     // Stub: Simulate blockchain read operation
     await new Promise((resolve) => setTimeout(resolve, 800));
-    
+
     // For stub purposes, any hash starting with '0x' is considered valid
-    const isValid = transactionHash && transactionHash.startsWith('0x');
+    const isValid = transactionHash && transactionHash.startsWith("0x");
     return isValid;
   }
 }
